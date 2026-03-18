@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — The Black Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ── Login Screen ── -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-icon">▣</span>
+        <span class="brand-name">The Black Library</span>
+      </div>
+      <h2 class="login-title">Admin Login</h2>
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter admin password" autocomplete="current-password" required />
+        </div>
+        <p class="login-error hidden" id="login-error"></p>
+        <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+      </form>
+      <a href="/" class="login-back">← Back to shelf</a>
+    </div>
+  </div>
+
+  <!-- ── Admin Panel ── -->
+  <div class="admin-panel hidden" id="admin-panel">
+
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand">
+          <a href="/" class="back-link">← Shelf</a>
+          <span class="brand-sep">/</span>
+          <span class="admin-title">Admin</span>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn-primary" id="btn-add-new">+ Add Media</button>
+          <button class="btn-ghost" id="btn-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" id="stats-bar"></div>
+
+    <!-- Search + filter -->
+    <div class="admin-controls">
+      <input type="search" id="admin-search" class="admin-search" placeholder="Search by title or creator…" />
+      <select id="admin-filter" class="admin-filter">
+        <option value="All">All Categories</option>
+        <option value="Movies">Movies</option>
+        <option value="TV Shows">TV Shows</option>
+        <option value="Books">Books</option>
+        <option value="Video Games">Video Games</option>
+        <option value="Music">Music</option>
+      </select>
+    </div>
+
+    <!-- Media list -->
+    <div class="media-list-wrap">
+      <div class="media-list" id="media-list"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Add / Edit Modal ── -->
+  <div class="modal-overlay hidden" id="form-overlay">
+    <div class="form-modal" id="form-modal">
+      <div class="form-modal-header">
+        <h3 id="form-heading">Add Media</h3>
+        <button class="modal-close-btn" id="form-close">✕</button>
+      </div>
+
+      <form id="media-form" class="media-form" novalidate>
+        <!-- Lookup / Auto-fill -->
+        <div class="lookup-bar" id="lookup-bar">
+          <div class="lookup-input-wrap">
+            <span class="lookup-icon">⌕</span>
+            <input type="search" id="lookup-input" class="lookup-input" placeholder="Search to auto-fill fields…" autocomplete="off" />
+            <span class="lookup-loading hidden" id="lookup-loading">...</span>
+          </div>
+          <div class="lookup-hint" id="lookup-hint">Select a category first to enable search</div>
+          <div class="lookup-results hidden" id="lookup-results"></div>
+        </div>
+
+        <input type="hidden" id="edit-id" value="" />
+
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-title">Title <span class="required">*</span></label>
+            <input type="text" id="f-title" name="title" placeholder="e.g. The Road" required />
+          </div>
+          <div class="field">
+            <label for="f-category">Category <span class="required">*</span></label>
+            <select id="f-category" name="category" required>
+              <option value="">Select…</option>
+              <option value="Movies">Movies</option>
+              <option value="TV Shows">TV Shows</option>
+              <option value="Books">Books</option>
+              <option value="Video Games">Video Games</option>
+              <option value="Music">Music</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-creator">Creator</label>
+            <input type="text" id="f-creator" name="creator" placeholder="Director, Author, Artist…" />
+          </div>
+          <div class="field">
+            <label for="f-year">Year</label>
+            <input type="number" id="f-year" name="year" min="1800" max="2100" placeholder="e.g. 2009" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-rating">
+            Rating
+            <span class="rating-display" id="rating-display"></span>
+          </label>
+          <div class="rating-input-row">
+            <input type="range" id="f-rating-slider" min="0" max="10" step="0.5" value="0" />
+            <input type="number" id="f-rating" name="rating" min="0" max="10" step="0.5" placeholder="–" />
+            <button type="button" class="btn-clear-rating" id="btn-clear-rating" title="Clear rating">✕</button>
+          </div>
+        </div>
+
+        <!-- Cover Art -->
+        <fieldset class="cover-fieldset">
+          <legend>Cover Art</legend>
+          <div class="cover-tabs">
+            <label class="cover-tab">
+              <input type="radio" name="cover-mode" value="url" checked /> URL
+            </label>
+            <label class="cover-tab">
+              <input type="radio" name="cover-mode" value="upload" /> Upload
+            </label>
+          </div>
+
+          <div id="cover-url-section" class="cover-section">
+            <input type="url" id="f-cover-url" name="cover_url" placeholder="https://example.com/poster.jpg" />
+          </div>
+
+          <div id="cover-upload-section" class="cover-section hidden">
+            <label class="upload-area" id="upload-area" for="f-cover-file">
+              <span class="upload-icon">↑</span>
+              <span class="upload-text">Click to choose or drag & drop</span>
+              <span class="upload-hint">JPG, PNG, GIF, WebP · max 10 MB</span>
+              <input type="file" id="f-cover-file" accept="image/*" class="sr-only" />
+            </label>
+            <div class="upload-progress hidden" id="upload-progress">
+              <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+              <span id="upload-status">Uploading…</span>
+            </div>
+          </div>
+
+          <div class="cover-preview-wrap hidden" id="cover-preview-wrap">
+            <img id="cover-preview" src="" alt="Cover preview" />
+            <button type="button" class="remove-cover-btn" id="btn-remove-cover">Remove</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-thoughts">My Thoughts</label>
+          <textarea id="f-thoughts" name="thoughts" rows="5" placeholder="What did you think?"></textarea>
+        </div>
+
+        <p class="form-error hidden" id="form-error"></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" id="btn-cancel-form">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

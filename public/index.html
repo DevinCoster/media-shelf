@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Black Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon">▣</span>
+        <h1 class="site-title">The Black Library</h1>
+      </div>
+      <div class="header-right">
+        <div class="header-search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="header-search" class="header-search" placeholder="Search titles, creators…" autocomplete="off" />
+        </div>
+        <a href="admin.html" class="admin-link">The Curator</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="filter-bar" id="filter-bar">
+    <div class="filter-inner">
+      <div class="category-tabs" role="tablist">
+        <button class="tab active" data-category="All" role="tab">All <span class="tab-count" id="count-All"></span></button>
+        <button class="tab" data-category="Movies" role="tab">Movies <span class="tab-count" id="count-Movies"></span></button>
+        <button class="tab" data-category="TV Shows" role="tab">TV Shows <span class="tab-count" id="count-TV Shows"></span></button>
+        <button class="tab" data-category="Books" role="tab">Books <span class="tab-count" id="count-Books"></span></button>
+        <button class="tab" data-category="Video Games" role="tab">Video Games <span class="tab-count" id="count-Video Games"></span></button>
+        <button class="tab" data-category="Music" role="tab">Music <span class="tab-count" id="count-Music"></span></button>
+      </div>
+      <div class="sort-wrap">
+        <label class="sort-label" for="sort-select">Sort</label>
+        <select id="sort-select" class="sort-select">
+          <option value="created_at:desc">Recently Added</option>
+          <option value="rating:desc">Highest Rated</option>
+          <option value="rating:asc">Lowest Rated</option>
+          <option value="title:asc">A – Z</option>
+          <option value="title:desc">Z – A</option>
+          <option value="year:desc">Year (New)</option>
+          <option value="year:asc">Year (Old)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <section class="top5-section hidden" id="top5-section" aria-label="Top 5 of all time"></section>
+
+  <main id="media-grid" aria-label="Media collection"></main>
+
+  <div class="empty-state hidden" id="empty-state">
+    <div class="empty-icon">◫</div>
+    <p>Nothing here yet.</p>
+    <a href="admin.html" class="empty-link">Add some media →</a>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="modal">
+      <!-- .modal-bg injected here by JS -->
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-title">The Black Library</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-sub">A personal collection</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
