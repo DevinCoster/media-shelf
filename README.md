@@ -2,7 +2,7 @@
 
 A personal media showcase app for collecting and displaying books, movies, TV shows, games, and music. Features a public browsable shelf and a password-protected admin panel for managing your collection.
 
-![The Black Library](public/placeholder.svg)
+![The Black Library](https://github.com/DevinCoster/media-shelf/blob/main/Screenshot%202026-03-18%20162921.png)
 
 ## Features
 
